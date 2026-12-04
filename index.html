@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Junel | Frontend Developer</title>
+    <meta name="description" content="Junel's personal frontend developer portfolio.">
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- TAILWIND CONFIG -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#f3ead8',
+                        dark: '#20271f',
+                        red: '#bd4149',
+                        muted: '#777268',
+                        line: '#d9cebb',
+                        whitecream: '#faf5e9',
+                        peach: '#d18b79'
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- VUE 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body class="bg-cream text-dark font-sans overflow-x-hidden scroll-smooth">
+
+    <div id="app">
+
+        <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+        <header class="sticky top-0 z-[100] bg-cream/95 backdrop-blur-xl border-b border-line">
+
+            <nav class="w-[91%] max-w-[1250px] mx-auto h-[78px] flex items-center justify-between">
+
+                <a href="#home" class="text-2xl font-bold font-display">
+                    JUNEL<span class="text-red">.</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-9">
+
+                    <a href="#home" class="relative text-xs font-bold tracking-wide group">
+                        HOME
+                        <span
+                            class="absolute -bottom-2 left-0 h-0.5 w-0 bg-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+
+                    <a href="#about" class="relative text-xs font-bold tracking-wide group">
+                        ABOUT
+                        <span
+                            class="absolute -bottom-2 left-0 h-0.5 w-0 bg-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+
+                    <a href="#skills" class="relative text-xs font-bold tracking-wide group">
+                        SKILLS
+                        <span
+                            class="absolute -bottom-2 left-0 h-0.5 w-0 bg-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+
+                    <a href="#projects" class="relative text-xs font-bold tracking-wide group">
+                        PROJECTS
+                        <span
+                            class="absolute -bottom-2 left-0 h-0.5 w-0 bg-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+
+                </div>
+
+                <a href="#contact"
+                    class="hidden md:block text-xs font-bold border border-dark rounded-full px-6 py-3 hover:bg-dark hover:text-white transition">
+                    LET'S TALK ↗
+                </a>
+
+                <button @click="menuOpen = !menuOpen" class="md:hidden text-2xl" :aria-expanded="menuOpen"
+                    aria-label="Toggle menu">
+                    {{ menuOpen ? '✕' : '☰' }}
+                </button>
+
+            </nav>
+
+            <div v-if="menuOpen" class="bg-cream border-t border-line md:hidden px-6 py-7 flex flex-col gap-6">
+
+                <a @click="menuOpen = false" href="#home">HOME ↗</a>
+                <a @click="menuOpen = false" href="#about">ABOUT ↗</a>
+                <a @click="menuOpen = false" href="#skills">SKILLS ↗</a>
+                <a @click="menuOpen = false" href="#projects">PROJECTS ↗</a>
+                <a @click="menuOpen = false" href="#contact">CONTACT ↗</a>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+         HOME
+    ========================= -->
+
+        <section id="home" class="pt-[65px] md:pt-[85px] pb-[75px] md:pb-[100px]">
+
+            <div class="w-[91%] max-w-[1250px] mx-auto">
+
+                <div
+                    class="flex justify-between flex-wrap gap-4 mb-12 opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                    <p class="text-[11px] font-bold tracking-[2px] uppercase text-muted">
+                        {{ profile.location }} / {{ profile.role }}
+                    </p>
+
+                </div>
+
+                <div class="opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                    <p class="text-[11px] font-bold tracking-[2px] uppercase text-red mb-8">
+                        HELLO, I'M {{ profile.name }}
+                    </p>
+
+                    <h1
+                        class="font-display text-[61px] sm:text-[85px] md:text-[11vw] lg:text-[145px] font-semibold leading-[0.95] tracking-[-0.035em] uppercase">
+
+                       We Invest IN<br>
+                        <span class="text-red">Bold Founder</span>
+
+                    </h1>
+
+                </div>
+
+                <div
+                    class="grid md:grid-cols-2 gap-10 mt-12 items-end opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                    <p class="text-gray-600 leading-relaxed text-base md:text-lg max-w-lg">
+                        {{ profile.introduction }}
+                    </p>
+
+                    <div class="flex md:justify-end gap-4 flex-wrap">
+
+                        <a href="#projects"
+                            class="bg-dark text-white rounded-full px-7 py-4 text-xs font-bold hover:bg-red transition">
+                            EXPLORE MY WORK ↗
+                        </a>
+
+                        <a href="#contact"
+                            class="border border-dark rounded-full px-7 py-4 text-xs font-bold hover:bg-dark hover:text-white transition">
+                            CONTACT ME
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="mt-16 h-[280px] sm:h-[400px] md:h-[550px] lg:h-[650px] overflow-hidden rounded-[10px] opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1800"
+                        alt="Creative modern workspace" loading="eager"
+                        class="w-full h-full object-cover transition-transform duration-1000 hover:scale-[1.04]">
+
+                </div>
+
+                <div
+                    class="border-t border-line mt-[25px] pt-5 flex justify-between flex-wrap gap-4 text-[11px] font-bold tracking-[2px] uppercase text-muted">
+
+                    <span>DESIGN</span>
+                    <span>DEVELOPMENT</span>
+                    <span>USER EXPERIENCE</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         ABOUT / STICKY SHOWCASE
+    ========================= -->
+
+        <section id="about" class="py-20 md:py-[110px]">
+
+            <div class="w-[90%] md:w-[91%] max-w-[1250px] mx-auto">
+
+                <!-- SECTION HEADER -->
+
+                <div class="mb-14 opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                    <p class="text-[11px] font-bold tracking-[2px] uppercase text-red mb-5">
+                        01 / GET TO KNOW ME
+                    </p>
+
+                    <h2 class="text-5xl md:text-8xl font-bold font-display">
+                        A LITTLE <span class="text-peach">ABOUT ME.</span>
+                    </h2>
+
+                    <p class="max-w-lg mt-6 text-muted leading-relaxed">
+                        Every great design starts with curiosity,
+                        creativity, and a passion for learning.
+                    </p>
+
+                </div>
+
+
+                <!-- STICKY LAYOUT -->
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-9 md:gap-[45px] items-start">
+
+                    <!-- LEFT IMAGE -->
+
+                    <div class="relative md:sticky md:top-[100px] h-[340px] md:h-[calc(100vh-130px)] md:min-h-[420px]">
+
+                        <div class="w-full h-full overflow-hidden rounded-[10px] bg-[#d8c9b8] relative">
+
+                            <img src="junel.png" alt="Junel profile picture" loading="lazy"
+                                class="parallax-image w-full h-full object-cover transition-transform duration-700">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none">
+                            </div>
+
+                            <div
+                                class="absolute bottom-6 left-6 right-6 flex justify-between gap-3 text-white text-[9px] sm:text-[10px] tracking-[2px] font-bold">
+
+                                <span>CREATIVE MINDSET</span>
+                                <span>BASED IN PHILIPPINES</span>
+
+                            </div>
+
+                            <div class="absolute top-5 right-5 text-white text-sm tracking-[2px]">
+                                01
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT CONTENT -->
+
+                    <div class="min-w-0">
+
+                        <div v-for="(item, index) in aboutContent" :key="item.number"
+                            class="min-h-0 md:min-h-screen flex flex-col justify-center py-[65px] md:py-[75px] border-b border-line last:border-b-0 first:pt-5 md:first:pt-5 opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                            <p class="font-display text-sm text-red tracking-[2px] mb-[30px]">
+                                {{ item.number }} / {{ item.category }}
+                            </p>
+
+                            <h2
+                                class="font-display text-red text-[clamp(42px,5vw,75px)] leading-[1.12] font-medium uppercase">
+                                {{ item.title }}
+                            </h2>
+
+                            <p class="max-w-[430px] text-muted text-[15px] leading-[1.9] mt-[25px]">
+                                {{ item.description }}
+                            </p>
+
+                            <div v-if="item.points && item.points.length" class="grid grid-cols-2 gap-3 mt-8">
+
+                                <div v-for="(point, i) in item.points" :key="point"
+                                    class="relative bg-red/[0.055] border border-red/[0.08] rounded-xl p-5 md:p-[30px] mt-2 transition-all duration-300 hover:-translate-y-[5px] hover:bg-red/[0.10]">
+
+                                    <span class="text-red text-[11px] font-bold">
+                                        0{{ i + 1 }}
+                                    </span>
+
+                                    <h4 class="text-red text-lg md:text-2xl font-bold mt-5">
+                                        {{ point }}
+                                    </h4>
+
+                                    <span class="absolute top-5 right-5 text-red text-lg">
+                                        ↗
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- END MESSAGE -->
+
+                        <div class="py-10 opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                            <h3 class="font-display text-3xl md:text-5xl font-bold leading-tight">
+                                ALWAYS LEARNING.
+                                <span class="text-red">ALWAYS CREATING.</span>
+                            </h3>
+
+                            <p class="text-muted mt-5">
+                                Let's create something meaningful together.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         SKILLS
+    ========================= -->
+
+        <section id="skills" class="bg-dark text-whitecream py-20 md:py-[110px]">
+
+            <div class="w-[91%] max-w-[1250px] mx-auto">
+
+                <div class="mb-16 opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                    <p class="text-[11px] font-bold tracking-[2px] text-peach mb-6">
+                        02 / TECHNICAL EXPERTISE
+                    </p>
+
+                    <h2 class="text-5xl md:text-8xl font-bold font-display">
+                        MY <span class="text-peach">SKILLS.</span>
+                    </h2>
+
+                    <p class="text-gray-400 mt-6 max-w-lg leading-relaxed">
+                        The technologies and tools I use to build modern,
+                        responsive, and user-friendly web applications.
+                    </p>
+
+                </div>
+
+
+                <div class="grid md:grid-cols-2 gap-16">
+
+                    <div>
+
+                        <div v-for="(skill,index) in skills" :key="skill.name"
+                            class="border-b border-white/20 py-[25px] flex justify-between items-center transition-all duration-300 hover:pl-3 opacity-0 translate-y-8 reveal">
+
+                            <div class="flex items-center gap-6">
+
+                                <span class="text-peach text-[11px] font-bold tracking-[2px]">
+                                    0{{ index + 1 }}
+                                </span>
+
+                                <h3 class="font-display text-[clamp(25px,4vw,40px)] font-medium">
+                                    {{ skill.name }}
+                                </h3>
+
+                            </div>
+
+                            <span class="text-[#d18b79] text-[13px]">
+                                {{ skill.type }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="flex flex-col justify-center opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                        <p class="text-[11px] font-bold tracking-[2px] text-peach mb-8">
+                            MY DEVELOPMENT PHILOSOPHY
+                        </p>
+
+                        <h3 class="text-4xl md:text-5xl leading-tight font-display">
+
+                            CLEAN CODE.<br>
+                            THOUGHTFUL DESIGN.<br>
+                            <span class="text-peach">BETTER EXPERIENCES.</span>
+
+                        </h3>
+
+                        <p class="text-gray-400 mt-8 leading-relaxed">
+                            I believe every website should be visually appealing,
+                            accessible, responsive, and easy to use.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         PROJECTS
+    ========================= -->
+
+        <section id="projects" class="py-20 md:py-[110px]">
+
+            <div class="w-[91%] max-w-[1250px] mx-auto">
+
+                <div
+                    class="flex flex-col md:flex-row justify-between gap-6 items-end mb-16 opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                    <div>
+
+                        <p class="text-[11px] font-bold tracking-[2px] text-red mb-6">
+                            03 / SELECTED WORK
+                        </p>
+
+                        <h2 class="text-5xl md:text-8xl font-bold font-display">
+                            MY <span class="text-red">PROJECTS.</span>
+                        </h2>
+
+                    </div>
+
+                    <p class="text-gray-600 max-w-sm leading-relaxed">
+                        A collection of projects that demonstrate my creativity,
+                        technical skills, and passion for web development.
+                    </p>
+
+                </div>
+
+
+                <div class="grid md:grid-cols-2 gap-x-8 gap-y-16">
+
+                    <article v-for="(project,index) in projects" :key="project.title"
+                        class="transition-transform duration-400 hover:-translate-y-[7px] opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                        <div class="h-[230px] sm:h-[280px] md:h-[350px] overflow-hidden rounded-lg bg-[#ded3c2]">
+
+                            <img :src="project.image" :alt="project.title" loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+
+                        </div>
+
+                        <div class="flex justify-between items-start mt-7">
+
+                            <div>
+
+                                <p class="text-[11px] font-bold tracking-[2px] text-red mb-3">
+                                    {{ project.category }}
+                                </p>
+
+                                <h3 class="text-3xl font-bold font-display">
+                                    {{ project.title }}
+                                </h3>
+
+                            </div>
+
+                            <span class="text-3xl text-red">
+                                ↗
+                            </span>
+
+                        </div>
+
+                        <p class="text-gray-600 mt-5 leading-relaxed text-sm">
+                            {{ project.description }}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-6">
+
+                            <span v-for="tag in project.tags" :key="tag"
+                                class="text-[11px] font-bold tracking-[2px] border border-line rounded-full px-3 py-2">
+
+                                {{ tag }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="flex gap-6 mt-7">
+
+                            <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer"
+                                class="inline-block border-b border-dark pb-[5px] text-[11px] font-bold tracking-[1px]">
+                                LIVE DEMO ↗
+                            </a>
+
+                            <a v-if="project.github" :href="project.github" target="_blank" rel="noopener noreferrer"
+                                class="inline-block border-b border-dark pb-[5px] text-[11px] font-bold tracking-[1px]">
+                                GITHUB ↗
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         CONTACT
+    ========================= -->
+
+        <section id="contact" class="bg-red text-whitecream py-20 md:py-[110px]">
+
+            <div class="w-[91%] max-w-[1250px] mx-auto">
+
+                <!-- CONTACT HEADER -->
+
+                <div class="opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                    <p class="text-[11px] font-bold tracking-[2px] mb-8">
+                        04 / LET'S WORK TOGETHER
+                    </p>
+
+                    <h2 class="font-display text-[clamp(65px,12vw,145px)] leading-[0.95] uppercase">
+
+                        LET'S BUILD<br>
+                        SOMETHING<br>
+                        GREAT<span class="text-dark">.</span>
+
+                    </h2>
+
+                    <p class="max-w-md mt-9 leading-relaxed text-white/80">
+                        Have a project in mind? Looking for a frontend developer?
+                        Let's connect and create something meaningful together.
+                    </p>
+
+                    <button @click="scrollToContactForm"
+                        class="inline-block bg-cream text-dark rounded-full px-8 py-5 mt-9 text-xs font-bold hover:bg-dark hover:text-white transition-all duration-300 hover:-translate-y-1">
+
+                        LET'S TALK ABOUT YOUR PROJECT ↘
+
+                    </button>
+
+                </div>
+
+
+                <!-- CONTACT FORM -->
+
+                <div id="contact-form"
+                    class="grid lg:grid-cols-2 gap-12 lg:gap-20 mt-32 pt-12 pb-16 border-y border-white/30 scroll-mt-24">
+
+                    <!-- FORM INTRO -->
+
+                    <div class="opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                        <p class="text-[11px] font-bold tracking-[2px] mb-8">
+                            01 / SEND A MESSAGE
+                        </p>
+
+                        <h3 class="font-display text-5xl md:text-7xl font-bold leading-[0.95]">
+
+                            TELL ME ABOUT<br>
+                            YOUR <span class="text-dark">PROJECT.</span>
+
+                        </h3>
+
+                        <p class="max-w-sm mt-7 text-white/70 leading-relaxed">
+                            Have an idea? Let's discuss your project.
+                            Fill out the form and I'll get back to you.
+                        </p>
+
+                    </div>
+
+
+                    <!-- FORM -->
+
+                    <form @submit.prevent="submitContact"
+                        class="flex flex-col gap-8 opacity-0 translate-y-8 transition-all duration-700 reveal">
+
+                        <!-- NAME AND EMAIL -->
+
+                        <div class="grid sm:grid-cols-2 gap-8">
+
+                            <div class="flex flex-col gap-3">
+
+                                <label for="contact-name" class="text-[11px] font-bold tracking-[2px]">
+                                    YOUR NAME
+                                </label>
+
+                                <input id="contact-name" v-model.trim="contactForm.name" type="text"
+                                    placeholder="Enter your name" required
+                                    class="w-full bg-transparent border-0 border-b border-white/40 py-4 text-white placeholder:text-white/50 outline-none focus:border-dark transition-colors">
+
+                            </div>
+
+                            <div class="flex flex-col gap-3">
+
+                                <label for="contact-email" class="text-[11px] font-bold tracking-[2px]">
+                                    EMAIL ADDRESS
+                                </label>
+
+                                <input id="contact-email" v-model.trim="contactForm.email" type="email"
+                                    placeholder="your@email.com" required
+                                    class="w-full bg-transparent border-0 border-b border-white/40 py-4 text-white placeholder:text-white/50 outline-none focus:border-dark transition-colors">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUBJECT -->
+
+                        <div class="flex flex-col gap-3">
+
+                            <label for="contact-subject" class="text-[11px] font-bold tracking-[2px]">
+                                SUBJECT
+                            </label>
+
+                            <input id="contact-subject" v-model.trim="contactForm.subject" type="text"
+                                placeholder="What is your project about?" required
+                                class="w-full bg-transparent border-0 border-b border-white/40 py-4 text-white placeholder:text-white/50 outline-none focus:border-dark transition-colors">
+
+                        </div>
+
+
+                        <!-- MESSAGE -->
+
+                        <div class="flex flex-col gap-3">
+
+                            <label for="contact-message" class="text-[11px] font-bold tracking-[2px]">
+                                YOUR MESSAGE
+                            </label>
+
+                            <textarea id="contact-message" v-model.trim="contactForm.message" rows="6"
+                                placeholder="Tell me about your project..." required
+                                class="w-full resize-y bg-transparent border-0 border-b border-white/40 py-4 text-white placeholder:text-white/50 outline-none focus:border-dark transition-colors"></textarea>
+
+                        </div>
+
+
+                        <!-- SUBMIT BUTTON -->
+
+                        <div>
+
+                            <button type="submit" :disabled="isSubmitting"
+                                class="inline-flex items-center gap-4 bg-cream text-dark rounded-full px-9 py-5 text-xs font-bold tracking-wider transition-all duration-300 hover:bg-dark hover:text-white hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed">
+
+                                {{ isSubmitting ? 'SENDING...' : 'SEND MESSAGE' }}
+                                <span>↗</span>
+
+                            </button>
+
+                            <p v-if="formStatus" role="status" class="mt-5 text-sm text-white">
+
+                                {{ formStatus }}
+
+                            </p>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- SOCIAL LINKS -->
+
+                <div class="grid md:grid-cols-2 gap-16 mt-32 pt-10">
+
+                    <div>
+
+                        <p class="text-[11px] font-bold tracking-[2px] mb-8">
+                            FIND ME ONLINE
+                        </p>
+
+                        <a v-for="social in socials" :key="social.name" :href="social.url"
+                            :target="social.external ? '_blank' : '_self'" rel="noopener noreferrer"
+                            class="flex justify-between items-center py-6 border-b border-white/35 transition-all duration-300 hover:pl-3">
+
+                            <span class="text-2xl font-bold font-display">
+                                {{ social.name }}
+                            </span>
+
+                            <span class="text-sm">
+                                {{ social.label }} ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- LOCATION -->
+
+                    <div class="flex flex-col justify-end">
+
+                        <p class="text-[11px] font-bold tracking-[2px] mb-6">
+                            CURRENT LOCATION
+                        </p>
+
+                        <h3 class="text-4xl md:text-5xl font-display font-bold">
+                            {{ profile.location }}
+                        </h3>
+
+                        <p class="mt-4 text-white/70">
+                            Available for remote work and collaboration.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         FOOTER
+    ========================= -->
+
+        <footer class="bg-dark text-white py-8">
+
+            <div class="w-[91%] max-w-[1250px] mx-auto flex flex-col md:flex-row justify-between items-center gap-5">
+
+                <a href="#home" class="text-2xl font-bold font-display">
+                    JUNEL<span class="text-peach">.</span>
+                </a>
+
+                <p class="text-[11px] font-bold tracking-[2px] text-white/50 text-center">
+                    © {{ currentYear }} {{ profile.name }}. ALL RIGHTS RESERVED.
+                </p>
+
+                <a href="#home" class="text-[11px] font-bold tracking-[2px] hover:text-peach transition">
+                    BACK TO TOP ↑
+                </a>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =========================
+     VUE APPLICATION
+========================= -->
+
+    <script>
+
+        Vue.createApp({
+
+            data() {
+
+                return {
+
+                    menuOpen: false,
+
+                    currentYear: new Date().getFullYear(),
+
+                    contactForm: {
+                        name: '',
+                        email: '',
+                        subject: '',
+                        message: ''
+                    },
+
+                    isSubmitting: false,
+
+                    formStatus: '',
+
+                    profile: {
+
+                        name: "Junel",
+
+                        role: "Frontend Developer",
+
+                        location: "Philippines",
+
+                        email: "your.email@gmail.com",
+
+                        introduction:
+                            "I design and develop modern digital experiences through clean code, thoughtful interfaces, and responsive web technologies."
+
+                    },
+
+                    aboutContent: [
+
+                        {
+                            number: "01",
+                            category: "INTRODUCTION",
+                            title: "I AM A CREATIVE DEVELOPER.",
+                            description:
+                                "I'm passionate about building beautiful, functional, and meaningful digital experiences. I enjoy turning creative ideas into real websites using modern frontend technologies.",
+                            points: [
+                                "CREATIVITY",
+                                "PROBLEM SOLVING"
+                            ]
+                        },
+
+                        {
+                            number: "02",
+                            category: "MY APPROACH",
+                            title: "DESIGN MEETS TECHNOLOGY.",
+                            description:
+                                "I believe great websites combine visual storytelling, intuitive user experiences, and clean development. Every detail matters, from layout and typography to interaction and performance.",
+                            points: [
+                                "UI / UX",
+                                "DEVELOPMENT"
+                            ]
+                        },
+
+                        {
+                            number: "03",
+                            category: "MY MISSION",
+                            title: "BUILDING FOR THE FUTURE.",
+                            description:
+                                "My goal is to continuously improve my skills, explore new technologies, and build digital products that make a positive difference.",
+                            points: [
+                                "CONTINUOUS LEARNING",
+                                "INNOVATION"
+                            ]
+                        },
+
+                        {
+                            number: "04",
+                            category: "LET'S CONNECT",
+                            title: "LET'S CREATE SOMETHING GREAT.",
+                            description:
+                                "I'm open to exciting opportunities, collaborations, and projects. Let's turn great ideas into meaningful digital experiences.",
+                            points: [
+                                "COLLABORATION",
+                                "OPPORTUNITIES"
+                            ]
+                        }
+
+                    ],
+
+                    skills: [
+
+                        { name: "HTML5", type: "STRUCTURE" },
+
+                        { name: "CSS3", type: "STYLING" },
+
+                        { name: "JAVASCRIPT", type: "INTERACTIVITY" },
+
+                        { name: "TAILWIND CSS", type: "FRAMEWORK" },
+
+                        { name: "VUE.JS", type: "FRAMEWORK" }
+
+                    ],
+
+                    projects: [
+
+                        {
+                            title: "Creative Portfolio",
+                            category: "WEB DEVELOPMENT",
+                            description:
+                                "A modern portfolio website showcasing creative work, development skills, and personal branding.",
+                            image:
+                                "nel-web-digital.png",
+                            tags: ["HTML", "CSS", "JAVASCRIPT"],
+                            demo: "https://project-digital-two.vercel.app/#_",
+                            github: ""
+                        },
+
+                        {
+                            title: "Business Website",
+                            category: "WEB DESIGN",
+                            description:
+                                "A professional business website with a clean layout, responsive interface, and modern visual presentation.",
+                            image:
+                                "Calculator.png",
+                            tags: ["TAILWIND CSS", "HTML", "CSS"],
+                            demo: "https://junelmagtatayao04.github.io/calculator/",
+                            github: ""
+                        },
+
+                        {
+                            title: "Vue Application",
+                            category: "FRONTEND DEVELOPMENT",
+                            description:
+                                "An interactive web application built using Vue.js, demonstrating dynamic content and modern interface development.",
+                            image:
+                                "digital-online-shop.png",
+                            tags: ["VUE.JS", "JAVASCRIPT"],
+                            demo: "https://online-shop-seven-red.vercel.app/",
+                            github: ""
+                        },
+
+                        {
+                            title: "Digital Experience",
+                            category: "UI / UX DEVELOPMENT",
+                            description:
+                                "A visually engaging website concept designed around simplicity, usability, and responsive layouts.",
+                            image:
+                                "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000",
+                            tags: ["HTML", "CSS", "TAILWIND CSS"],
+                            demo: "",
+                            github: ""
+                        }
+
+                    ],
+
+                    socials: [
+
+                        {
+                            name: "GITHUB",
+                            label: "Repositories",
+                            url: "https://github.com/junelmagtatayao04",
+                            external: true
+                        },
+
+                        {
+                            name: "LINKEDIN",
+                            label: "Professional Profile",
+                            url: "https://linkedin.com/in/YOUR_USERNAME",
+                            external: true
+                        },
+
+                        {
+                            name: "UPWORK",
+                            label: "Freelance Profile",
+                            url: "https://www.upwork.com/",
+                            external: true
+                        },
+
+                        {
+                            name: "GMAIL",
+                            label: "Send Email",
+                            url: "https://mail.google.com/mail/u/0/#inbox",
+                            external: false
+                        }
+
+                    ]
+
+                };
+
+            },
+
+
+            methods: {
+
+                // =========================
+                // SCROLL TO CONTACT FORM
+                // =========================
+
+                scrollToContactForm() {
+
+                    document.getElementById('contact-form')
+                        ?.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+
+                },
+
+
+                // =========================
+                // CONTACT FORM SUBMISSION
+                // =========================
+
+                async submitContact() {
+
+                    this.isSubmitting = true;
+                    this.formStatus = '';
+
+                    try {
+
+                        const response = await fetch('/api/contact', {
+
+                            method: 'POST',
+
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+
+                            body: JSON.stringify(this.contactForm)
+
+                        });
+
+                        if (!response.ok) {
+                            throw new Error('Message sending failed');
+                        }
+
+                        this.formStatus =
+                            'Your message has been sent successfully!';
+
+                        this.contactForm = {
+                            name: '',
+                            email: '',
+                            subject: '',
+                            message: ''
+                        };
+
+                    } catch (error) {
+
+                        this.formStatus =
+                            'Unable to send your message. Please try again later.';
+
+                    } finally {
+
+                        this.isSubmitting = false;
+
+                    }
+
+                }
+
+            },
+
+
+            mounted() {
+
+                // =========================
+                // SCROLL REVEAL
+                // =========================
+
+                const observer = new IntersectionObserver(
+
+                    (entries) => {
+
+                        entries.forEach((entry) => {
+
+                            if (entry.isIntersecting) {
+
+                                entry.target.classList.remove(
+                                    'opacity-0',
+                                    'translate-y-8'
+                                );
+
+                                entry.target.classList.add(
+                                    'opacity-100',
+                                    'translate-y-0'
+                                );
+
+                                observer.unobserve(entry.target);
+
+                            }
+
+                        });
+
+                    },
+
+                    {
+                        threshold: 0.1
+                    }
+
+                );
+
+                document.querySelectorAll('.reveal').forEach((element) => {
+
+                    observer.observe(element);
+
+                });
+
+
+                // =========================
+                // PARALLAX IMAGE
+                // =========================
+
+                const image = document.querySelector('.parallax-image');
+
+                const reducedMotion = window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                );
+
+                let ticking = false;
+
+                const updateParallax = () => {
+
+                    if (!image || reducedMotion.matches || ticking) return;
+
+                    ticking = true;
+
+                    requestAnimationFrame(() => {
+
+                        const rect = image.parentElement.getBoundingClientRect();
+
+                        const movement = Math.max(
+                            -25,
+                            Math.min(
+                                25,
+                                (window.innerHeight / 2 - rect.top) * 0.035
+                            )
+                        );
+
+                        image.style.transform =
+                            `translateY(${movement}px) scale(1.06)`;
+
+                        ticking = false;
+
+                    });
+
+                };
+
+                window.addEventListener(
+                    'scroll',
+                    updateParallax,
+                    { passive: true }
+                );
+
+            }
+
+        }).mount('#app');
+
+    </script>
+
+</body>
+
+</html>
